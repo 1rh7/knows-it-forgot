@@ -108,6 +108,8 @@ A system built on a model of this size should not rely on the model to signal th
 
 ## What I would do next
 
+The second point below is now under way in [evicted-or-unsaid](https://github.com/1rh7/evicted-or-unsaid), a follow-up that is still in progress.
+
 - Find out why one missing fact is noticed for the diet but not for the area: is it the fact itself, or how the options word it?
 - Replace deletion with what real systems do (truncation, a written summary) and see whether the model is more or less aware of a fact that was summarised away.
 - Add larger models to see where, if anywhere, the difference reaches 100 points.
