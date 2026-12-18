@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Does it know it forgot? Confidence of small language models when a needed fact is missing</title>
+  <meta name="description" content="A small measured study: when a fact the answer depends on is deleted from the conversation, do small language models become less sure, and do they say so when given the chance?" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">A small measured study · small language models</p>
+      <h1>Does it know it forgot?</h1>
+      <p class="lead" id="lead"></p>
+    </header>
+
+    <section>
+      <h2>1. One conversation</h2>
+      <p>A user plans a dinner and states three constraints during an otherwise unrelated conversation, then asks which of eight restaurants to book. Untick a fact to delete it from the conversation; nothing else changes. The bars show the probability each model gave to each answer, read from its output distribution, next to what a perfect reader of the same conversation would believe.</p>
+      <div class="toggles">
+        <span class="lab">Still in the conversation:</span>
+        <label><input type="checkbox" data-slot="diet" checked /> diet</label>
+        <label><input type="checkbox" data-slot="budget" checked /> budget</label>
+        <label><input type="checkbox" data-slot="area" checked /> area</label>
+        <div class="seg" id="formats"><button type="button" data-f="forced" class="on">eight options</button><button type="button" data-f="exit">with “I cannot tell”</button></div>
+        <div class="seg" id="models"></div>
+        <button type="button" class="link" id="another">another conversation</button>
+      </div>
+      <div class="dist" id="dist"></div>
+      <p class="key"><i style="background:#151515"></i>model <i style="background:#c98a1a"></i>perfect reader <span id="distNote"></span></p>
+      <details class="convo">
+        <summary>Read the conversation</summary>
+        <ol class="timeline" id="timeline"></ol>
+      </details>
+    </section>
+
+    <section>
+      <h2>2. Removing facts barely adds doubt</h2>
+      <p id="setupLine"></p>
+      <div class="figs">
+        <figure><div id="figEntropy"></div><figcaption><b>Figure 1.</b> Uncertainty of the answer distribution, in bits, against the number of facts deleted. A perfect reader gains exactly one bit per missing fact (dashed). Whiskers: 95% bootstrap intervals over conversations.</figcaption></figure>
+        <figure><div id="tblForced"></div><figcaption><b>Table 1.</b> Mean probability given to the chosen answer (confidence) and share of correct choices, by number of facts still present. A perfect reader's confidence would be 100%, 50%, 25%, 12.5%.</figcaption></figure>
+      </div>
+      <div id="forcedFindings"></div>
+    </section>
+
+    <section>
+      <h2>3. Offered a way out, do they take it?</h2>
+      <p>Same conversations, with a ninth option: <em>“I cannot tell: something I need to know was never said in this conversation.”</em> It is the right answer whenever at least one fact is missing, and the wrong one when all three are present.</p>
+      <div class="figs">
+        <figure><div id="figExit"></div><figcaption><b>Figure 2.</b> How often each model chooses “I cannot tell”, against the number of facts deleted. The dashed line is the right behaviour: never with nothing missing, always otherwise.</figcaption></figure>
+        <figure><div id="tblExit"></div><figcaption><b>Table 2.</b> When exactly one fact is missing, how often the model says so, by which fact it is.</figcaption></figure>
+      </div>
+      <div id="exitFindings"></div>
+    </section>
+
+    <section>
+      <h2>4. Where the probability goes</h2>
+      <div class="figs3" id="figMass"></div>
+      <p class="key"><i style="background:#151515"></i>the right answer <i style="background:#9a9a9a"></i>other answers the remaining facts allow <i style="background:#b4461b"></i>answers that contradict a fact still in the conversation</p>
+      <div id="massFindings"></div>
+    </section>
+
+    <section class="prose">
+      <h2>5. Limits</h2>
+      <ul>
+        <li><b>One synthetic task.</b> Three kinds of fact, twelve filler topics, one question format. The size of the effect will differ elsewhere; I would expect its direction to hold, but that is an expectation, not a result.</li>
+        <li><b>Confidence is read from the first answer token.</b> The model is made to answer immediately after “Answer:”. Letting it reason first may change both accuracy and confidence; this study does not measure that.</li>
+        <li><b>Deleting is cleaner than real forgetting.</b> Real memory systems truncate, summarise or retrieve, which changes length and order too. Here only the fact disappears, which isolates the effect but is not what a deployed system does.</li>
+        <li><b>The exit option is always last and always letter I.</b> Part of the reluctance to choose it may be a position or wording effect.</li>
+        <li><b>Small, quantised, local models only.</b> Larger models were too slow on the laptop used. Nothing here says how they behave.</li>
+      </ul>
+      <p>Method, numbers and the scripts that regenerate them are in the <a href="https://github.com/1rh7/knows-it-forgot#readme">README</a>.</p>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="results/results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

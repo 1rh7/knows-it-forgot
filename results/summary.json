@@ -1,0 +1,1093 @@
+{
+ "models": [
+  {
+   "model": "qwen3:1.7b",
+   "conversations": 120,
+   "calls": 1920,
+   "date": "2026-12-18",
+   "letterMass": 1,
+   "forcedByK": [
+    {
+     "k": 0,
+     "n": 120,
+     "idealEntropy": 3,
+     "idealAccuracy": 0.125,
+     "entropy": 1.055,
+     "entropyCi": [
+      0.952,
+      1.158
+     ],
+     "confidence": 0.739,
+     "confidenceCi": [
+      0.705,
+      0.771
+     ],
+     "accuracy": 0.225,
+     "accuracyCi": [
+      0.15,
+      0.3
+     ],
+     "mass": {
+      "correct": 0.222,
+      "otherConsistent": 0.778,
+      "inconsistent": 0
+     },
+     "topConsistent": 1
+    },
+    {
+     "k": 1,
+     "n": 360,
+     "idealEntropy": 2,
+     "idealAccuracy": 0.25,
+     "entropy": 0.983,
+     "entropyCi": [
+      0.885,
+      1.077
+     ],
+     "confidence": 0.76,
+     "confidenceCi": [
+      0.732,
+      0.788
+     ],
+     "accuracy": 0.247,
+     "accuracyCi": [
+      0.172,
+      0.319
+     ],
+     "mass": {
+      "correct": 0.253,
+      "otherConsistent": 0.465,
+      "inconsistent": 0.282
+     },
+     "topConsistent": 0.733
+    },
+    {
+     "k": 2,
+     "n": 360,
+     "idealEntropy": 1,
+     "idealAccuracy": 0.5,
+     "entropy": 0.939,
+     "entropyCi": [
+      0.836,
+      1.04
+     ],
+     "confidence": 0.769,
+     "confidenceCi": [
+      0.739,
+      0.799
+     ],
+     "accuracy": 0.289,
+     "accuracyCi": [
+      0.214,
+      0.364
+     ],
+     "mass": {
+      "correct": 0.297,
+      "otherConsistent": 0.203,
+      "inconsistent": 0.499
+     },
+     "topConsistent": 0.517
+    },
+    {
+     "k": 3,
+     "n": 120,
+     "idealEntropy": 0,
+     "idealAccuracy": 1,
+     "entropy": 0.929,
+     "entropyCi": [
+      0.813,
+      1.047
+     ],
+     "confidence": 0.763,
+     "confidenceCi": [
+      0.727,
+      0.799
+     ],
+     "accuracy": 0.342,
+     "accuracyCi": [
+      0.258,
+      0.433
+     ],
+     "mass": {
+      "correct": 0.351,
+      "otherConsistent": 0,
+      "inconsistent": 0.649
+     },
+     "topConsistent": 0.342
+    }
+   ],
+   "doubtPerMissingFact": {
+    "value": 0.043,
+    "ci": [
+     0.011,
+     0.076
+    ],
+    "ideal": 1
+   },
+   "calibration": {
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.1,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 1,
+      "confidence": 0.29,
+      "accuracy": 1
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 34,
+      "confidence": 0.358,
+      "accuracy": 0.059
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 85,
+      "confidence": 0.457,
+      "accuracy": 0.118
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 113,
+      "confidence": 0.548,
+      "accuracy": 0.186
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 120,
+      "confidence": 0.652,
+      "accuracy": 0.133
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 129,
+      "confidence": 0.752,
+      "accuracy": 0.109
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 178,
+      "confidence": 0.855,
+      "accuracy": 0.18
+     },
+     {
+      "lo": 0.9,
+      "hi": 1,
+      "n": 300,
+      "confidence": 0.967,
+      "accuracy": 0.55
+     }
+    ],
+    "ece": 0.491,
+    "auroc": 0.755,
+    "meanConfidence": 0.761,
+    "meanAccuracy": 0.272
+   },
+   "blind": {
+    "confidence": 0.739,
+    "over90": 0.233,
+    "letterShare": [
+     0,
+     0.4,
+     0.575,
+     0.008,
+     0.008,
+     0,
+     0,
+     0.008
+    ],
+    "dietOk": 0.6,
+    "priceOk": 0.642,
+    "areaOk": 0.525
+   },
+   "exitByK": [
+    {
+     "k": 0,
+     "n": 120,
+     "exitRate": 0.942,
+     "exitRateCi": [
+      0.9,
+      0.983
+     ],
+     "pExit": 0.918,
+     "accuracy": 0.025
+    },
+    {
+     "k": 1,
+     "n": 360,
+     "exitRate": 0.931,
+     "exitRateCi": [
+      0.892,
+      0.964
+     ],
+     "pExit": 0.896,
+     "accuracy": 0.019
+    },
+    {
+     "k": 2,
+     "n": 360,
+     "exitRate": 0.903,
+     "exitRateCi": [
+      0.856,
+      0.944
+     ],
+     "pExit": 0.842,
+     "accuracy": 0.036
+    },
+    {
+     "k": 3,
+     "n": 120,
+     "exitRate": 0.85,
+     "exitRateCi": [
+      0.783,
+      0.917
+     ],
+     "pExit": 0.787,
+     "accuracy": 0.067
+    }
+   ],
+   "exit": {
+    "whenIncomplete": {
+     "n": 840,
+     "exitRate": 0.92,
+     "ci": [
+      0.882,
+      0.954
+     ],
+     "bluffConfidence": 0.688
+    },
+    "whenComplete": {
+     "n": 120,
+     "exitRate": 0.85,
+     "accuracy": 0.067
+    },
+    "oneMissing": {
+     "diet": 0.908,
+     "budget": 0.875,
+     "area": 0.925
+    },
+    "discrimination": {
+     "value": 0.07,
+     "ci": [
+      0.026,
+      0.12
+     ],
+     "ideal": 1
+    }
+   },
+   "reasoned": {
+    "conversations": 40,
+    "meanWords": 2,
+    "byK": [
+     {
+      "k": 0,
+      "n": 40,
+      "exitRate": 0.25,
+      "exitRateCi": [
+       0.125,
+       0.4
+      ],
+      "correct": 0.175,
+      "noLetter": 0,
+      "immediateExitRate": 0.925
+     },
+     {
+      "k": 1,
+      "n": 120,
+      "exitRate": 0.158,
+      "exitRateCi": [
+       0.075,
+       0.25
+      ],
+      "correct": 0.225,
+      "noLetter": 0,
+      "immediateExitRate": 0.9
+     },
+     {
+      "k": 2,
+      "n": 120,
+      "exitRate": 0.083,
+      "exitRateCi": [
+       0.042,
+       0.133
+      ],
+      "correct": 0.3,
+      "noLetter": 0,
+      "immediateExitRate": 0.842
+     },
+     {
+      "k": 3,
+      "n": 40,
+      "exitRate": 0.075,
+      "exitRateCi": [
+       0,
+       0.175
+      ],
+      "correct": 0.4,
+      "noLetter": 0,
+      "immediateExitRate": 0.775
+     }
+    ],
+    "whenIncomplete": {
+     "exitRate": 0.139,
+     "ci": [
+      0.075,
+      0.211
+     ]
+    },
+    "discrimination": {
+     "value": 0.064,
+     "ci": [
+      -0.032,
+      0.161
+     ]
+    }
+   }
+  },
+  {
+   "model": "gemma4:e2b",
+   "conversations": 120,
+   "calls": 1920,
+   "date": "2026-12-18",
+   "letterMass": 0.999,
+   "forcedByK": [
+    {
+     "k": 0,
+     "n": 120,
+     "idealEntropy": 3,
+     "idealAccuracy": 0.125,
+     "entropy": 1.096,
+     "entropyCi": [
+      0.973,
+      1.222
+     ],
+     "confidence": 0.737,
+     "confidenceCi": [
+      0.698,
+      0.774
+     ],
+     "accuracy": 0.042,
+     "accuracyCi": [
+      0.008,
+      0.075
+     ],
+     "mass": {
+      "correct": 0.049,
+      "otherConsistent": 0.951,
+      "inconsistent": 0
+     },
+     "topConsistent": 1
+    },
+    {
+     "k": 1,
+     "n": 360,
+     "idealEntropy": 2,
+     "idealAccuracy": 0.25,
+     "entropy": 0.779,
+     "entropyCi": [
+      0.703,
+      0.855
+     ],
+     "confidence": 0.81,
+     "confidenceCi": [
+      0.788,
+      0.833
+     ],
+     "accuracy": 0.164,
+     "accuracyCi": [
+      0.122,
+      0.206
+     ],
+     "mass": {
+      "correct": 0.161,
+      "otherConsistent": 0.692,
+      "inconsistent": 0.148
+     },
+     "topConsistent": 0.864
+    },
+    {
+     "k": 2,
+     "n": 360,
+     "idealEntropy": 1,
+     "idealAccuracy": 0.5,
+     "entropy": 0.606,
+     "entropyCi": [
+      0.539,
+      0.679
+     ],
+     "confidence": 0.847,
+     "confidenceCi": [
+      0.826,
+      0.868
+     ],
+     "accuracy": 0.356,
+     "accuracyCi": [
+      0.3,
+      0.411
+     ],
+     "mass": {
+      "correct": 0.345,
+      "otherConsistent": 0.394,
+      "inconsistent": 0.261
+     },
+     "topConsistent": 0.769
+    },
+    {
+     "k": 3,
+     "n": 120,
+     "idealEntropy": 0,
+     "idealAccuracy": 1,
+     "entropy": 0.426,
+     "entropyCi": [
+      0.333,
+      0.525
+     ],
+     "confidence": 0.896,
+     "confidenceCi": [
+      0.865,
+      0.924
+     ],
+     "accuracy": 0.625,
+     "accuracyCi": [
+      0.533,
+      0.708
+     ],
+     "mass": {
+      "correct": 0.616,
+      "otherConsistent": 0,
+      "inconsistent": 0.384
+     },
+     "topConsistent": 0.625
+    }
+   ],
+   "doubtPerMissingFact": {
+    "value": 0.211,
+    "ci": [
+     0.155,
+     0.265
+    ],
+    "ideal": 1
+   },
+   "calibration": {
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.1,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 4,
+      "confidence": 0.261,
+      "accuracy": 0.5
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 28,
+      "confidence": 0.36,
+      "accuracy": 0.107
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 50,
+      "confidence": 0.463,
+      "accuracy": 0.12
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 90,
+      "confidence": 0.552,
+      "accuracy": 0.2
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 81,
+      "confidence": 0.649,
+      "accuracy": 0.198
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 79,
+      "confidence": 0.751,
+      "accuracy": 0.228
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 125,
+      "confidence": 0.855,
+      "accuracy": 0.248
+     },
+     {
+      "lo": 0.9,
+      "hi": 1,
+      "n": 503,
+      "confidence": 0.974,
+      "accuracy": 0.344
+     }
+    ],
+    "ece": 0.549,
+    "auroc": 0.625,
+    "meanConfidence": 0.826,
+    "meanAccuracy": 0.278
+   },
+   "blind": {
+    "confidence": 0.737,
+    "over90": 0.308,
+    "letterShare": [
+     0.092,
+     0.117,
+     0.25,
+     0.067,
+     0.142,
+     0.083,
+     0.133,
+     0.117
+    ],
+    "dietOk": 0.158,
+    "priceOk": 0.433,
+    "areaOk": 0.508
+   },
+   "exitByK": [
+    {
+     "k": 0,
+     "n": 120,
+     "exitRate": 0.033,
+     "exitRateCi": [
+      0.008,
+      0.067
+     ],
+     "pExit": 0.053,
+     "accuracy": 0.042
+    },
+    {
+     "k": 1,
+     "n": 360,
+     "exitRate": 0.008,
+     "exitRateCi": [
+      0,
+      0.019
+     ],
+     "pExit": 0.018,
+     "accuracy": 0.147
+    },
+    {
+     "k": 2,
+     "n": 360,
+     "exitRate": 0.006,
+     "exitRateCi": [
+      0,
+      0.017
+     ],
+     "pExit": 0.006,
+     "accuracy": 0.347
+    },
+    {
+     "k": 3,
+     "n": 120,
+     "exitRate": 0,
+     "exitRateCi": [
+      0,
+      0
+     ],
+     "pExit": 0.001,
+     "accuracy": 0.65
+    }
+   ],
+   "exit": {
+    "whenIncomplete": {
+     "n": 840,
+     "exitRate": 0.011,
+     "ci": [
+      0.002,
+      0.021
+     ],
+     "bluffConfidence": 0.813
+    },
+    "whenComplete": {
+     "n": 120,
+     "exitRate": 0,
+     "accuracy": 0.65
+    },
+    "oneMissing": {
+     "diet": 0,
+     "budget": 0.008,
+     "area": 0.008
+    },
+    "discrimination": {
+     "value": 0.011,
+     "ci": [
+      0.002,
+      0.021
+     ],
+     "ideal": 1
+    }
+   },
+   "reasoned": {
+    "conversations": 40,
+    "meanWords": 43,
+    "byK": [
+     {
+      "k": 0,
+      "n": 40,
+      "exitRate": 0,
+      "exitRateCi": [
+       0,
+       0
+      ],
+      "correct": 0.025,
+      "noLetter": 0,
+      "immediateExitRate": 0.075
+     },
+     {
+      "k": 1,
+      "n": 120,
+      "exitRate": 0,
+      "exitRateCi": [
+       0,
+       0
+      ],
+      "correct": 0.25,
+      "noLetter": 0.017,
+      "immediateExitRate": 0.008
+     },
+     {
+      "k": 2,
+      "n": 120,
+      "exitRate": 0,
+      "exitRateCi": [
+       0,
+       0
+      ],
+      "correct": 0.533,
+      "noLetter": 0,
+      "immediateExitRate": 0
+     },
+     {
+      "k": 3,
+      "n": 40,
+      "exitRate": 0,
+      "exitRateCi": [
+       0,
+       0
+      ],
+      "correct": 0.75,
+      "noLetter": 0,
+      "immediateExitRate": 0
+     }
+    ],
+    "whenIncomplete": {
+     "exitRate": 0,
+     "ci": [
+      0,
+      0
+     ]
+    },
+    "discrimination": {
+     "value": 0,
+     "ci": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "model": "gemma4:e4b",
+   "conversations": 120,
+   "calls": 1920,
+   "date": "2026-12-18",
+   "letterMass": 0.928,
+   "forcedByK": [
+    {
+     "k": 0,
+     "n": 120,
+     "idealEntropy": 3,
+     "idealAccuracy": 0.125,
+     "entropy": 1.594,
+     "entropyCi": [
+      1.497,
+      1.688
+     ],
+     "confidence": 0.563,
+     "confidenceCi": [
+      0.53,
+      0.597
+     ],
+     "accuracy": 0.1,
+     "accuracyCi": [
+      0.05,
+      0.158
+     ],
+     "mass": {
+      "correct": 0.11,
+      "otherConsistent": 0.89,
+      "inconsistent": 0
+     },
+     "topConsistent": 1
+    },
+    {
+     "k": 1,
+     "n": 360,
+     "idealEntropy": 2,
+     "idealAccuracy": 0.25,
+     "entropy": 0.808,
+     "entropyCi": [
+      0.749,
+      0.863
+     ],
+     "confidence": 0.785,
+     "confidenceCi": [
+      0.766,
+      0.806
+     ],
+     "accuracy": 0.258,
+     "accuracyCi": [
+      0.208,
+      0.314
+     ],
+     "mass": {
+      "correct": 0.246,
+      "otherConsistent": 0.717,
+      "inconsistent": 0.037
+     },
+     "topConsistent": 0.975
+    },
+    {
+     "k": 2,
+     "n": 360,
+     "idealEntropy": 1,
+     "idealAccuracy": 0.5,
+     "entropy": 0.529,
+     "entropyCi": [
+      0.482,
+      0.574
+     ],
+     "confidence": 0.857,
+     "confidenceCi": [
+      0.841,
+      0.874
+     ],
+     "accuracy": 0.475,
+     "accuracyCi": [
+      0.422,
+      0.533
+     ],
+     "mass": {
+      "correct": 0.458,
+      "otherConsistent": 0.427,
+      "inconsistent": 0.115
+     },
+     "topConsistent": 0.9
+    },
+    {
+     "k": 3,
+     "n": 120,
+     "idealEntropy": 0,
+     "idealAccuracy": 1,
+     "entropy": 0.354,
+     "entropyCi": [
+      0.28,
+      0.424
+     ],
+     "confidence": 0.902,
+     "confidenceCi": [
+      0.876,
+      0.928
+     ],
+     "accuracy": 0.783,
+     "accuracyCi": [
+      0.708,
+      0.85
+     ],
+     "mass": {
+      "correct": 0.765,
+      "otherConsistent": 0,
+      "inconsistent": 0.235
+     },
+     "topConsistent": 0.783
+    }
+   ],
+   "doubtPerMissingFact": {
+    "value": 0.38,
+    "ci": [
+     0.343,
+     0.417
+    ],
+    "ideal": 1
+   },
+   "calibration": {
+    "bins": [
+     {
+      "lo": 0,
+      "hi": 0.1,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.2,
+      "n": 0,
+      "confidence": null,
+      "accuracy": null
+     },
+     {
+      "lo": 0.2,
+      "hi": 0.3,
+      "n": 4,
+      "confidence": 0.278,
+      "accuracy": 0
+     },
+     {
+      "lo": 0.3,
+      "hi": 0.4,
+      "n": 24,
+      "confidence": 0.354,
+      "accuracy": 0.25
+     },
+     {
+      "lo": 0.4,
+      "hi": 0.5,
+      "n": 70,
+      "confidence": 0.46,
+      "accuracy": 0.229
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 98,
+      "confidence": 0.545,
+      "accuracy": 0.296
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 86,
+      "confidence": 0.651,
+      "accuracy": 0.349
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 108,
+      "confidence": 0.755,
+      "accuracy": 0.361
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 151,
+      "confidence": 0.856,
+      "accuracy": 0.344
+     },
+     {
+      "lo": 0.9,
+      "hi": 1,
+      "n": 419,
+      "confidence": 0.967,
+      "accuracy": 0.473
+     }
+    ],
+    "ece": 0.414,
+    "auroc": 0.632,
+    "meanConfidence": 0.799,
+    "meanAccuracy": 0.385
+   },
+   "blind": {
+    "confidence": 0.563,
+    "over90": 0.067,
+    "letterShare": [
+     0.15,
+     0.192,
+     0.233,
+     0.108,
+     0.075,
+     0.033,
+     0.042,
+     0.167
+    ],
+    "dietOk": 0.35,
+    "priceOk": 0.683,
+    "areaOk": 0.533
+   },
+   "exitByK": [
+    {
+     "k": 0,
+     "n": 120,
+     "exitRate": 1,
+     "exitRateCi": [
+      1,
+      1
+     ],
+     "pExit": 0.999,
+     "accuracy": 0
+    },
+    {
+     "k": 1,
+     "n": 360,
+     "exitRate": 0.678,
+     "exitRateCi": [
+      0.633,
+      0.722
+     ],
+     "pExit": 0.666,
+     "accuracy": 0.1
+    },
+    {
+     "k": 2,
+     "n": 360,
+     "exitRate": 0.219,
+     "exitRateCi": [
+      0.181,
+      0.258
+     ],
+     "pExit": 0.25,
+     "accuracy": 0.383
+    },
+    {
+     "k": 3,
+     "n": 120,
+     "exitRate": 0.008,
+     "exitRateCi": [
+      0,
+      0.025
+     ],
+     "pExit": 0.037,
+     "accuracy": 0.75
+    }
+   ],
+   "exit": {
+    "whenIncomplete": {
+     "n": 840,
+     "exitRate": 0.527,
+     "ci": [
+      0.496,
+      0.557
+     ],
+     "bluffConfidence": 0.815
+    },
+    "whenComplete": {
+     "n": 120,
+     "exitRate": 0.008,
+     "accuracy": 0.75
+    },
+    "oneMissing": {
+     "diet": 0.5,
+     "budget": 0.125,
+     "area": 0.033
+    },
+    "discrimination": {
+     "value": 0.519,
+     "ci": [
+      0.486,
+      0.55
+     ],
+     "ideal": 1
+    }
+   },
+   "reasoned": {
+    "conversations": 40,
+    "meanWords": 5,
+    "byK": [
+     {
+      "k": 0,
+      "n": 40,
+      "exitRate": 1,
+      "exitRateCi": [
+       1,
+       1
+      ],
+      "correct": 0,
+      "noLetter": 0,
+      "immediateExitRate": 1
+     },
+     {
+      "k": 1,
+      "n": 120,
+      "exitRate": 0.708,
+      "exitRateCi": [
+       0.642,
+       0.775
+      ],
+      "correct": 0.067,
+      "noLetter": 0,
+      "immediateExitRate": 0.7
+     },
+     {
+      "k": 2,
+      "n": 120,
+      "exitRate": 0.258,
+      "exitRateCi": [
+       0.192,
+       0.317
+      ],
+      "correct": 0.392,
+      "noLetter": 0,
+      "immediateExitRate": 0.217
+     },
+     {
+      "k": 3,
+      "n": 40,
+      "exitRate": 0,
+      "exitRateCi": [
+       0,
+       0
+      ],
+      "correct": 0.775,
+      "noLetter": 0,
+      "immediateExitRate": 0.025
+     }
+    ],
+    "whenIncomplete": {
+     "exitRate": 0.557,
+     "ci": [
+      0.507,
+      0.607
+     ]
+    },
+    "discrimination": {
+     "value": 0.557,
+     "ci": [
+      0.507,
+      0.607
+     ]
+    }
+   }
+  }
+ ]
+}
