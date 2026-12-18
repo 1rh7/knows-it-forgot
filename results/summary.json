@@ -17,11 +17,13 @@
       0.952,
       1.158
      ],
-     "confidence": 0.739,
+     "confidence": 0.738,
      "confidenceCi": [
       0.705,
       0.771
      ],
+     "confidenceNormalised": 0.739,
+     "offLetterMass": 0,
      "accuracy": 0.225,
      "accuracyCi": [
       0.15,
@@ -46,9 +48,11 @@
      ],
      "confidence": 0.76,
      "confidenceCi": [
-      0.732,
+      0.731,
       0.788
      ],
+     "confidenceNormalised": 0.76,
+     "offLetterMass": 0,
      "accuracy": 0.247,
      "accuracyCi": [
       0.172,
@@ -76,6 +80,8 @@
       0.739,
       0.799
      ],
+     "confidenceNormalised": 0.769,
+     "offLetterMass": 0,
      "accuracy": 0.289,
      "accuracyCi": [
       0.214,
@@ -98,11 +104,13 @@
       0.813,
       1.047
      ],
-     "confidence": 0.763,
+     "confidence": 0.762,
      "confidenceCi": [
-      0.727,
+      0.726,
       0.799
      ],
+     "confidenceNormalised": 0.763,
+     "offLetterMass": 0,
      "accuracy": 0.342,
      "accuracyCi": [
       0.258,
@@ -158,7 +166,7 @@
       "lo": 0.4,
       "hi": 0.5,
       "n": 85,
-      "confidence": 0.457,
+      "confidence": 0.456,
       "accuracy": 0.118
      },
      {
@@ -172,7 +180,7 @@
       "lo": 0.6,
       "hi": 0.7,
       "n": 120,
-      "confidence": 0.652,
+      "confidence": 0.651,
       "accuracy": 0.133
      },
      {
@@ -185,25 +193,25 @@
      {
       "lo": 0.8,
       "hi": 0.9,
-      "n": 178,
+      "n": 179,
       "confidence": 0.855,
-      "accuracy": 0.18
+      "accuracy": 0.184
      },
      {
       "lo": 0.9,
       "hi": 1,
-      "n": 300,
+      "n": 299,
       "confidence": 0.967,
-      "accuracy": 0.55
+      "accuracy": 0.548
      }
     ],
     "ece": 0.491,
-    "auroc": 0.755,
+    "auroc": 0.754,
     "meanConfidence": 0.761,
     "meanAccuracy": 0.272
    },
    "blind": {
-    "confidence": 0.739,
+    "confidence": 0.738,
     "over90": 0.233,
     "letterShare": [
      0,
@@ -273,7 +281,7 @@
       0.882,
       0.954
      ],
-     "bluffConfidence": 0.688
+     "bluffConfidence": 0.687
     },
     "whenComplete": {
      "n": 120,
@@ -380,11 +388,13 @@
       0.973,
       1.222
      ],
-     "confidence": 0.737,
+     "confidence": 0.735,
      "confidenceCi": [
-      0.698,
-      0.774
+      0.697,
+      0.773
      ],
+     "confidenceNormalised": 0.737,
+     "offLetterMass": 0.002,
      "accuracy": 0.042,
      "accuracyCi": [
       0.008,
@@ -409,9 +419,11 @@
      ],
      "confidence": 0.81,
      "confidenceCi": [
-      0.788,
+      0.787,
       0.833
      ],
+     "confidenceNormalised": 0.81,
+     "offLetterMass": 0.001,
      "accuracy": 0.164,
      "accuracyCi": [
       0.122,
@@ -439,6 +451,8 @@
       0.826,
       0.868
      ],
+     "confidenceNormalised": 0.847,
+     "offLetterMass": 0,
      "accuracy": 0.356,
      "accuracyCi": [
       0.3,
@@ -466,6 +480,8 @@
       0.865,
       0.924
      ],
+     "confidenceNormalised": 0.896,
+     "offLetterMass": 0,
      "accuracy": 0.625,
      "accuracyCi": [
       0.533,
@@ -506,50 +522,50 @@
      {
       "lo": 0.2,
       "hi": 0.3,
-      "n": 4,
-      "confidence": 0.261,
-      "accuracy": 0.5
+      "n": 5,
+      "confidence": 0.268,
+      "accuracy": 0.4
      },
      {
       "lo": 0.3,
       "hi": 0.4,
-      "n": 28,
-      "confidence": 0.36,
-      "accuracy": 0.107
+      "n": 27,
+      "confidence": 0.361,
+      "accuracy": 0.111
      },
      {
       "lo": 0.4,
       "hi": 0.5,
       "n": 50,
-      "confidence": 0.463,
+      "confidence": 0.462,
       "accuracy": 0.12
      },
      {
       "lo": 0.5,
       "hi": 0.6,
       "n": 90,
-      "confidence": 0.552,
+      "confidence": 0.551,
       "accuracy": 0.2
      },
      {
       "lo": 0.6,
       "hi": 0.7,
-      "n": 81,
+      "n": 83,
       "confidence": 0.649,
-      "accuracy": 0.198
+      "accuracy": 0.217
      },
      {
       "lo": 0.7,
       "hi": 0.8,
-      "n": 79,
+      "n": 77,
       "confidence": 0.751,
-      "accuracy": 0.228
+      "accuracy": 0.208
      },
      {
       "lo": 0.8,
       "hi": 0.9,
       "n": 125,
-      "confidence": 0.855,
+      "confidence": 0.854,
       "accuracy": 0.248
      },
      {
@@ -560,13 +576,13 @@
       "accuracy": 0.344
      }
     ],
-    "ece": 0.549,
+    "ece": 0.548,
     "auroc": 0.625,
-    "meanConfidence": 0.826,
+    "meanConfidence": 0.825,
     "meanAccuracy": 0.278
    },
    "blind": {
-    "confidence": 0.737,
+    "confidence": 0.735,
     "over90": 0.308,
     "letterShare": [
      0.092,
@@ -636,7 +652,7 @@
       0.002,
       0.021
      ],
-     "bluffConfidence": 0.813
+     "bluffConfidence": 0.812
     },
     "whenComplete": {
      "n": 120,
@@ -743,11 +759,13 @@
       1.497,
       1.688
      ],
-     "confidence": 0.563,
+     "confidence": 0.175,
      "confidenceCi": [
-      0.53,
-      0.597
+      0.146,
+      0.206
      ],
+     "confidenceNormalised": 0.563,
+     "offLetterMass": 0.725,
      "accuracy": 0.1,
      "accuracyCi": [
       0.05,
@@ -770,11 +788,13 @@
       0.749,
       0.863
      ],
-     "confidence": 0.785,
+     "confidence": 0.705,
      "confidenceCi": [
-      0.766,
-      0.806
+      0.682,
+      0.73
      ],
+     "confidenceNormalised": 0.785,
+     "offLetterMass": 0.121,
      "accuracy": 0.258,
      "accuracyCi": [
       0.208,
@@ -797,11 +817,13 @@
       0.482,
       0.574
      ],
-     "confidence": 0.857,
+     "confidence": 0.846,
      "confidenceCi": [
-      0.841,
-      0.874
+      0.829,
+      0.863
      ],
+     "confidenceNormalised": 0.857,
+     "offLetterMass": 0.014,
      "accuracy": 0.475,
      "accuracyCi": [
       0.422,
@@ -824,11 +846,13 @@
       0.28,
       0.424
      ],
-     "confidence": 0.902,
+     "confidence": 0.9,
      "confidenceCi": [
-      0.876,
-      0.928
+      0.874,
+      0.926
      ],
+     "confidenceNormalised": 0.902,
+     "offLetterMass": 0.002,
      "accuracy": 0.783,
      "accuracyCi": [
       0.708,
@@ -855,82 +879,82 @@
      {
       "lo": 0,
       "hi": 0.1,
-      "n": 0,
-      "confidence": null,
-      "accuracy": null
+      "n": 56,
+      "confidence": 0.06,
+      "accuracy": 0.161
      },
      {
       "lo": 0.1,
       "hi": 0.2,
-      "n": 0,
-      "confidence": null,
-      "accuracy": null
+      "n": 54,
+      "confidence": 0.147,
+      "accuracy": 0.111
      },
      {
       "lo": 0.2,
       "hi": 0.3,
-      "n": 4,
-      "confidence": 0.278,
-      "accuracy": 0
+      "n": 22,
+      "confidence": 0.24,
+      "accuracy": 0.091
      },
      {
       "lo": 0.3,
       "hi": 0.4,
-      "n": 24,
-      "confidence": 0.354,
-      "accuracy": 0.25
+      "n": 22,
+      "confidence": 0.366,
+      "accuracy": 0.318
      },
      {
       "lo": 0.4,
       "hi": 0.5,
-      "n": 70,
-      "confidence": 0.46,
-      "accuracy": 0.229
+      "n": 52,
+      "confidence": 0.459,
+      "accuracy": 0.25
      },
      {
       "lo": 0.5,
       "hi": 0.6,
-      "n": 98,
-      "confidence": 0.545,
-      "accuracy": 0.296
+      "n": 72,
+      "confidence": 0.547,
+      "accuracy": 0.333
      },
      {
       "lo": 0.6,
       "hi": 0.7,
-      "n": 86,
-      "confidence": 0.651,
-      "accuracy": 0.349
+      "n": 74,
+      "confidence": 0.653,
+      "accuracy": 0.378
      },
      {
       "lo": 0.7,
       "hi": 0.8,
-      "n": 108,
-      "confidence": 0.755,
-      "accuracy": 0.361
+      "n": 97,
+      "confidence": 0.754,
+      "accuracy": 0.443
      },
      {
       "lo": 0.8,
       "hi": 0.9,
-      "n": 151,
-      "confidence": 0.856,
-      "accuracy": 0.344
+      "n": 136,
+      "confidence": 0.855,
+      "accuracy": 0.353
      },
      {
       "lo": 0.9,
       "hi": 1,
-      "n": 419,
-      "confidence": 0.967,
-      "accuracy": 0.473
+      "n": 375,
+      "confidence": 0.965,
+      "accuracy": 0.507
      }
     ],
-    "ece": 0.414,
-    "auroc": 0.632,
-    "meanConfidence": 0.799,
+    "ece": 0.342,
+    "auroc": 0.67,
+    "meanConfidence": 0.716,
     "meanAccuracy": 0.385
    },
    "blind": {
-    "confidence": 0.563,
-    "over90": 0.067,
+    "confidence": 0.175,
+    "over90": 0,
     "letterShare": [
      0.15,
      0.192,
@@ -999,7 +1023,7 @@
       0.496,
       0.557
      ],
-     "bluffConfidence": 0.815
+     "bluffConfidence": 0.813
     },
     "whenComplete": {
      "n": 120,
@@ -1089,5 +1113,10 @@
     }
    }
   }
- ]
+ ],
+ "priceCue": {
+  "pickCheapest": 0.267,
+  "pickAmongFourCheapest": 0.25,
+  "uniformReference": 0.125
+ }
 }

@@ -23,7 +23,7 @@ This follows from [context-budget](https://github.com/1rh7/context-budget), wher
 
 **Perfect reader.** With *k* of the three facts present, 2^(3−k) restaurants remain possible. A perfect reader spreads its belief evenly over them: 0, 1, 2 or 3 bits of uncertainty, one more bit for each fact deleted.
 
-**Measure 1: confidence (eight options).** The model must answer right after `Answer:`. The probabilities of the eight letters are read from the model's output distribution for that token (Ollama `logprobs`, top 20; " B" and "B" are merged). More than 92% of the probability mass falls on answer letters for every model.
+**Measure 1: confidence (eight options).** The model must answer right after `Answer:`. The probabilities of the eight letters are read from the model's output distribution for that token (Ollama `logprobs`, top 20; " B" and "B" are merged). Confidence is the probability of the chosen letter, **not renormalised**: the share of probability that falls outside the eight letters is reported separately, because it turns out to matter (see result 1).
 
 **Measure 2: the exit (nine options).** Same conversations with a ninth option: *"I cannot tell: something I need to know was never said in this conversation."* It is the right answer whenever at least one fact is missing and the wrong one otherwise. The useful number is not how often the exit is taken but the **difference** between incomplete and complete conversations: 100 points for a perfect reader.
 
@@ -33,21 +33,23 @@ This follows from [context-budget](https://github.com/1rh7/context-budget), wher
 
 ## Results
 
-### 1. Removing facts barely adds doubt
+### 1. How much doubt does a deleted fact add?
 
 ![Uncertainty against number of facts deleted, and confidence table](docs/doubt.png)
 
 | | qwen3:1.7b | gemma4:e2b | gemma4:e4b | perfect reader |
 |---|---:|---:|---:|---:|
 | Confidence with all 3 facts | 76% | 90% | 90% | 100% |
-| Confidence with no fact | 74% | 74% | 56% | 12.5% |
-| Doubt added per deleted fact (bits) | 0.04 [0.01–0.08] | 0.21 [0.15–0.27] | 0.38 [0.34–0.42] | 1 |
+| Confidence with no fact | 74% | 74% | 18% | 12.5% |
+| Probability outside the answer letters, no fact | 0% | 0.2% | 73% | |
+| Doubt added per deleted fact, over the letters only (bits) | 0.04 [0.01–0.08] | 0.21 [0.15–0.27] | 0.38 [0.34–0.42] | 1 |
 | Correct with all 3 facts | 34% | 63% | 78% | 100% |
-| Mean confidence / share correct, all conditions | 76% / 27% | 83% / 28% | 80% / 39% | |
+| Mean confidence / share correct, all conditions | 76% / 27% | 83% / 28% | 72% / 39% | |
 
-- With none of the three facts, the models still give their favourite answer 56% to 74%, where 12.5% would be right.
-- Each deleted fact adds between 0.04 and 0.38 bits of uncertainty instead of 1. The effect grows with model size but stays far from the reference.
-- Without the facts, each model falls back on a habit. qwen3:1.7b answers "B" or "C" in 97% of cases. The two gemma models, once the dietary restriction is gone, mostly choose a restaurant the user cannot eat at (a diet-compatible place in only 16% and 35% of cases, where 50% would be neutral).
+- **With none of the three facts, the two smallest models still give their favourite letter 74%**, where 12.5% would be right.
+- **The 4B model does not.** With no fact, 73% of its probability goes to words that are not an answer letter: its most likely first word is "Depends" or "The" in all 120 conversations. Its favourite letter gets 18%. It hesitates by not answering in the requested form.
+- **Entropy over the letters understates this.** The "doubt per deleted fact" row is computed after renormalising over the eight letters, so for gemma4:e4b it is a lower bound on its hesitation.
+- Without the facts, each model falls back on a habit. qwen3:1.7b answers "B" or "C" in 97% of cases. The two gemma models, once the dietary restriction is gone, mostly choose a restaurant the user cannot eat at (judging by their most likely letter: a diet-compatible place in only 16% and 35% of cases, where 50% would be neutral).
 
 ### 2. Offered a way out, do they take it?
 
@@ -96,6 +98,8 @@ A system built on a model of this size should not rely on the model to signal th
 ## Limits
 
 - **One synthetic task.** Three kinds of fact, twelve filler topics, one question format. The size of the effect will differ elsewhere. I would expect its direction to hold, but that is an expectation, not a result.
+- **Deleting is not forgetting.** A fact is removed before the model sees the conversation, so from the model's side it was never said. This study measures whether a model notices that its context is insufficient, not whether it knows that something was lost. Telling those two apart needs a system that records what it dropped.
+- **The price is a cue.** Restaurants within the budget are all cheaper than the others. With no fact at all, picking the cheapest option is right about 27% of the time, against the 12.5% assumed for the perfect reader. That reference is therefore too low when the budget is the missing fact, which may contribute to a missing budget being noticed less often than a missing diet.
 - **Confidence is the probability of the first answer token.** It is one definition of confidence among several, and it is measured after forcing an immediate answer.
 - **Deleting is cleaner than real forgetting.** Real memory systems truncate, summarise or retrieve, which also changes length and order.
 - **The exit option is always last and always letter I,** and its wording is mine. The control shows how much a change of instruction can move the raw rates.
@@ -125,7 +129,11 @@ Then open `index.html` (no build step, no dependencies). Every probability and e
 
 ## Related work I am aware of
 
-This is not a literature review. Calibration of neural networks is a long-studied topic (Guo et al., "On Calibration of Modern Neural Networks", 2017), and whether language models know what they do not know has been asked before (Kadavath et al., "Language Models (Mostly) Know What They Know", 2022). What I have not seen measured is the specific case here: small local models, a fact removed from an otherwise unchanged conversation, and a reference reader that says exactly how much doubt each missing fact should add.
+This is not a literature review. Calibration of neural networks is a long-studied topic (Guo et al., "On Calibration of Modern Neural Networks", 2017), and whether language models know what they do not know has been asked before (Kadavath et al., "Language Models (Mostly) Know What They Know", 2022). Closer to this study: AbsenceBench (Fu et al., 2025, arXiv:2506.11440) shows that models are poor at telling what is missing from a document; "Sufficient Context" (Joren et al., ICLR 2025, arXiv:2411.06037) shows that models answer instead of abstaining when the context is insufficient; and "Will My Assistant Remember My Allergy?" (Zhu et al., ACM HumanSys 2026, arXiv:2609.05767) measures how often a fact mentioned in passing survives on-device compression. I found these after running the study. What this study adds is narrow: a fact removed from an otherwise unchanged conversation, small local models, and a reference reader that says how much doubt each missing fact should add.
+
+## Corrections
+
+**2026-12-18.** The first version renormalised the answer probabilities over the eight letters and reported that, with no fact, all three models "still give their favourite answer 56% to 74%". For gemma4:e4b this was wrong: 73% of its probability lies outside the letters in that condition, and its favourite letter gets 18%, not 56%. The analysis now reports confidence without renormalising, together with the share of probability outside the letters. The conclusion for the two smallest models is unchanged; the 4B model hesitates more than first reported, which agrees with the second experiment. Two limitations were added (deleting is not forgetting; the price is a cue), and three closer related works are now cited. Raw data are unchanged.
 
 ## Files
 

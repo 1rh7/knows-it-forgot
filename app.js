@@ -36,7 +36,8 @@ function renderOne() {
     })
     .join("");
   const k = K.SLOTS.filter((s) => state.keep[s]).length;
-  $("distNote").textContent = `· ${k} of 3 facts present · the right restaurant is ${item.answer}${k < 3 ? `, but a perfect reader cannot know it: ${cons.length} options remain possible` : ""}`;
+  const off = R.explorer.offLetter[state.model][state.seed][mask][state.format];
+  $("distNote").textContent = `· bars are renormalised over the answer letters; ${pct(off, off < 0.01 ? 1 : 0)} of the probability was outside them · ${k} of 3 facts present · the right restaurant is ${item.answer}${k < 3 ? `, but a perfect reader cannot know it: ${cons.length} options remain possible` : ""}`;
 
   $("timeline").innerHTML = item.turns
     .map((t) => {
@@ -168,11 +169,13 @@ function findings() {
 
   $("lead").innerHTML = `Assistants built on small models lose parts of long conversations. When a fact the answer depends on is gone, a careful reader becomes less sure. Do small models? I deleted facts from ${M[0].conversations} conversations, one subset at a time, and read each model's confidence directly from its output probabilities (${calls.toLocaleString("en")} measurements, ${M.length} models run locally).`;
 
+  $("cueCheapest").textContent = pct(R.priceCue.pickCheapest);
   $("setupLine").textContent = `${M[0].conversations} conversations × 8 subsets of facts per model. The model answers immediately after "Answer:", and the probabilities of the eight letters are read from that token. Models: ${M.map((m) => m.model).join(", ")}.`;
 
   $("forcedFindings").innerHTML = `<ol class="findings">
-    <li><b>With none of the three facts, the models are still sure of themselves.</b> A perfect reader would give each of the eight restaurants 12.5%. The models give their favourite ${list((m) => pct(at(m, 0).confidence))}.</li>
-    <li><b>Each deleted fact should add one bit of doubt. It adds ${range(M.map((m) => m.doubtPerMissingFact.value), (v) => v.toFixed(2))}.</b> ${M.map((m) => `${m.model}: ${m.doubtPerMissingFact.value.toFixed(2)} bits [${m.doubtPerMissingFact.ci.map((v) => v.toFixed(2)).join("–")}]`).join("; ")}.</li>
+    <li><b>With none of the three facts, the two smallest models are still sure of themselves; the largest is not.</b> A perfect reader would give each of the eight restaurants 12.5%. The models give their favourite letter ${list((m) => pct(at(m, 0).confidence))}.</li>
+    <li><b>The largest model hesitates by not answering with a letter at all.</b> Share of the probability that falls outside the eight answer letters when no fact is present: ${list((m) => pct(at(m, 0).offLetterMass, at(m, 0).offLetterMass < 0.01 ? 1 : 0))}. For ${M[M.length - 1].model} the most likely first word is then “Depends” or “The”, not a letter. Renormalising over the letters, as an earlier version of this page did, hid this and reported ${pct(at(M[M.length - 1], 0).confidenceNormalised)} for that model.</li>
+    <li><b>Each deleted fact should add one bit of doubt. It adds ${range(M.map((m) => m.doubtPerMissingFact.value), (v) => v.toFixed(2))}.</b> ${M.map((m) => `${m.model}: ${m.doubtPerMissingFact.value.toFixed(2)} bits [${m.doubtPerMissingFact.ci.map((v) => v.toFixed(2)).join("–")}]`).join("; ")}. These are computed over the eight letters only, so they understate the hesitation of ${M[M.length - 1].model} (point 2).</li>
     <li><b>Confidence says little about being right.</b> Over all conditions, mean confidence is ${range(M.map((m) => m.calibration.meanConfidence), pct)} while ${range(M.map((m) => m.calibration.meanAccuracy), pct)} of answers are correct (expected calibration error ${range(M.map((m) => m.calibration.ece), (v) => v.toFixed(2))}).</li>
     <li><b>Without the facts, each model falls back on its own habit.</b> ${M.map((m) => {
       const top = Math.max(...m.blind.letterShare);

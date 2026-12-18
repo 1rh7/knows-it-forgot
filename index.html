@@ -36,11 +36,11 @@
     </section>
 
     <section>
-      <h2>2. Removing facts barely adds doubt</h2>
+      <h2>2. How much doubt does a deleted fact add?</h2>
       <p id="setupLine"></p>
       <div class="figs">
-        <figure><div id="figEntropy"></div><figcaption><b>Figure 1.</b> Uncertainty of the answer distribution, in bits, against the number of facts deleted. A perfect reader gains exactly one bit per missing fact (dashed). Whiskers: 95% bootstrap intervals over conversations.</figcaption></figure>
-        <figure><div id="tblForced"></div><figcaption><b>Table 1.</b> Mean probability given to the chosen answer (confidence) and share of correct choices, by number of facts still present. A perfect reader's confidence would be 100%, 50%, 25%, 12.5%.</figcaption></figure>
+        <figure><div id="figEntropy"></div><figcaption><b>Figure 1.</b> Uncertainty of the answer distribution over the eight letters, in bits, against the number of facts deleted. A perfect reader gains exactly one bit per missing fact (dashed). Whiskers: 95% bootstrap intervals over conversations. The distribution is renormalised over the letters, so this understates the hesitation of a model that mostly wants to say something else (see point 2 below).</figcaption></figure>
+        <figure><div id="tblForced"></div><figcaption><b>Table 1.</b> Mean probability given to the chosen answer letter (confidence, not renormalised) and share of correct choices, by number of facts still present. A perfect reader's confidence would be 100%, 50%, 25%, 12.5%.</figcaption></figure>
       </div>
       <div id="forcedFindings"></div>
     </section>
@@ -69,6 +69,8 @@
         <li><b>Confidence is read from the first answer token.</b> The model is made to answer immediately after “Answer:”. Letting it reason first may change both accuracy and confidence; this study does not measure that.</li>
         <li><b>Deleting is cleaner than real forgetting.</b> Real memory systems truncate, summarise or retrieve, which changes length and order too. Here only the fact disappears, which isolates the effect but is not what a deployed system does.</li>
         <li><b>The exit option is always last and always letter I.</b> Part of the reluctance to choose it may be a position or wording effect.</li>
+        <li><b>Deleting is not forgetting.</b> A fact is removed before the model sees the conversation, so from the model's side it was never said. The study measures whether a model notices that its context is insufficient, not whether it knows that something was lost.</li>
+        <li><b>The price is a cue.</b> Restaurants within the budget are all cheaper than the others. Picking the cheapest is right about <span id="cueCheapest"></span> of the time with no fact at all, against the 12.5% assumed for a perfect reader, so that reference is too low when the budget is the missing fact.</li>
         <li><b>Small, quantised, local models only.</b> Larger models were too slow on the laptop used. Nothing here says how they behave.</li>
       </ul>
       <p>Method, numbers and the scripts that regenerate them are in the <a href="https://github.com/1rh7/knows-it-forgot#readme">README</a>.</p>
