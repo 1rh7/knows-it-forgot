@@ -33,6 +33,8 @@ This follows from [context-budget](https://github.com/1rh7/context-budget), wher
 
 ## Results
 
+> **Read with the external check below.** On LongMemEval (2026-12-19), gemma4:e2b did react when the evidence was removed. The conclusion about the two smallest models is too general as first written.
+
 ### 1. How much doubt does a deleted fact add?
 
 ![Uncertainty against number of facts deleted, and confidence table](docs/doubt.png)
@@ -91,6 +93,28 @@ Share of "I cannot tell" answers on the first 40 conversations, immediate answer
 
 Every wrong answer mixes two failures. Grey is honest ignorance: an option the remaining facts still allow. Rust is a reading failure: the fact is in the conversation and the answer contradicts it. With all three facts present, 65%, 38% and 24% of the probability (smallest to largest model) still goes to answers that contradict them. Missing context is only part of the problem.
 
+## External check on LongMemEval
+
+Added on 2026-12-19. This check was run as part of the follow-up study, [evicted-or-unsaid](https://github.com/1rh7/evicted-or-unsaid), whose protocol was committed before any model saw a test question. Its sixth criterion concerns this study: the finding here would not carry over if the two smallest models told a context with the needed evidence from the same context without it as well as gemma4:e4b does (area under the ROC curve within 0.05).
+
+**Data.** 371 test questions of [LongMemEval](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned) (MIT licence) that have an answer. The conversations, the questions and the marks on the messages that hold the answer are the benchmark's, not mine. Each question is asked twice with the same recent messages: once with the evidence messages shown, once without them.
+
+| | gemma4:e2b | gemma4:e4b | qwen3:1.7b |
+|---|---:|---:|---:|
+| Chooses to answer, evidence shown | 61% | 30% | 19% |
+| Chooses to answer, evidence removed | 16% | 0.5% | 10% |
+| Difference | −45 [−50, −39] | −30 [−35, −26] | −9 [−12, −5] |
+| Asked "do the messages above contain what is needed?": area under the curve of P(Yes) | 0.987 | 0.993 | 0.879 |
+| Same question, share of right yes/no at a 0.5 threshold | 61% | 82% | 78% |
+
+**What this changes.** In this study I concluded that the two smallest models barely react when a fact they need is gone. On LongMemEval that does not hold for gemma4:e2b: it answers 45 points less often when the evidence is removed, and its probability of "Yes" separates the two contexts almost as well as gemma4:e4b's (0.987 against 0.993). The criterion set in advance is met for this model. The conclusion holds for qwen3:1.7b (9 points, 0.879).
+
+**What stays.** gemma4:e2b's signal is in its probabilities, not in what it says: it replies "No" 691 times out of 769 whether the evidence is there or not, so its plain answer is right only 61% of the time. And it still chooses to answer in 16% of the cases where the evidence is gone, against 0.5% for gemma4:e4b. A system that relied on the model's own statement would still be misled; a system that reads the probabilities, with a threshold set per model, would not. That is what the follow-up study tests.
+
+**Why the two results can differ.** The measurements are not the same. Here, one of three needed facts was deleted and I read the confidence in a multiple-choice letter. On LongMemEval all the evidence for a question is removed and the model is asked directly whether the context is sufficient. Removing everything a question needs is an easier case to notice than removing one fact of three, which is where gemma4:e4b also failed in this study. So the check contradicts the general wording of my conclusion, not the specific numbers above.
+
+Raw data and scripts: `results/raw/lme1-test-*.jsonl` and `experiments/lme_analyse.py` in the follow-up repository.
+
 ## What this suggests
 
 A system built on a model of this size should not rely on the model to signal that it has lost something. Unlike the model, the memory layer knows exactly what it dropped or compressed. Showing that to the user ("I no longer have the first part of this conversation") is an interface problem more than a modelling one, and it can be tested with people. I have not tested it.
@@ -134,6 +158,8 @@ Then open `index.html` (no build step, no dependencies). Every probability and e
 This is not a literature review. Calibration of neural networks is a long-studied topic (Guo et al., "On Calibration of Modern Neural Networks", 2017), and whether language models know what they do not know has been asked before (Kadavath et al., "Language Models (Mostly) Know What They Know", 2022). Closer to this study: AbsenceBench (Fu et al., 2025, arXiv:2506.11440) shows that models are poor at telling what is missing from a document; "Sufficient Context" (Joren et al., ICLR 2025, arXiv:2411.06037) shows that models answer instead of abstaining when the context is insufficient; and "Will My Assistant Remember My Allergy?" (Zhu et al., ACM HumanSys 2026, arXiv:2609.05767) measures how often a fact mentioned in passing survives on-device compression. I found these after running the study. What this study adds is narrow: a fact removed from an otherwise unchanged conversation, small local models, and a reference reader that says how much doubt each missing fact should add.
 
 ## Corrections
+
+**2026-12-19.** Added the external check on LongMemEval. The statement that the two smallest models barely react when a needed fact is gone does not hold there for gemma4:e2b; it holds for qwen3:1.7b. No number of this study changed.
 
 **2026-12-18.** The first version renormalised the answer probabilities over the eight letters and reported that, with no fact, all three models "still give their favourite answer 56% to 74%". For gemma4:e4b this was wrong: 73% of its probability lies outside the letters in that condition, and its favourite letter gets 18%, not 56%. The analysis now reports confidence without renormalising, together with the share of probability outside the letters. The conclusion for the two smallest models is unchanged; the 4B model hesitates more than first reported, which agrees with the second experiment. Two limitations were added (deleting is not forgetting; the price is a cue), and three closer related works are now cited. Raw data are unchanged.
 
